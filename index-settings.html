@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Platform | Settings</title>
+    <link rel="stylesheet" href="index-common.css" />
+    <style>
+      .settings-container {
+        width: 100%;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .settings-section {
+        margin-bottom: 30px;
+      }
+      .settings-section h3 {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+      .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .setting-label {
+        display: flex;
+        flex-direction: column;
+      }
+      .setting-label span:first-child {
+        font-weight: 600;
+      }
+      .setting-label span:last-child {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+      }
+      input[type="text"],
+      input[type="email"] {
+        background-color: var(--bg-dark);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        padding: 8px 12px;
+        border-radius: 6px;
+        width: 250px;
+      }
+      .toggle {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 20px;
+      }
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #333;
+        transition: 0.4s;
+        border-radius: 20px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 14px;
+        width: 14px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+      input:checked + .slider:before {
+        transform: translateX(20px);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <a href="index.html" class="logo">SOCIAL</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index-explore.html">Explore</a>
+          <a href="index-profile.html">Profile</a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="max-width: 700px">
+      <div class="settings-container">
+        <div class="settings-section">
+          <h3>Account Settings</h3>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Username</span>
+              <span>Update your public handle</span>
+            </div>
+            <input type="text" value="ali_dev" />
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Email</span>
+              <span>Manage your primary email</span>
+            </div>
+            <input type="email" value="ali@example.com" />
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Privacy</h3>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Private Account</span>
+              <span>Only approved people can see your posts</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Show Activity Status</span>
+              <span>Allow people to see when you're online</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%">
+          Save Changes
+        </button>
+      </div>
+    </main>
+
+    <script src="index.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const state = AppState.get();
+        const usernameInput = document.querySelector('input[type="text"]');
+        const emailInput = document.querySelector('input[type="email"]');
+        const privateToggle = document.querySelectorAll(".toggle input")[0];
+        const activityToggle = document.querySelectorAll(".toggle input")[1];
+        const saveBtn = document.querySelector(".btn-primary");
+
+        // Load values
+        usernameInput.value = state.settings.username;
+        emailInput.value = state.settings.email;
+        privateToggle.checked = state.settings.private;
+        activityToggle.checked = state.settings.activity;
+
+        saveBtn.addEventListener("click", () => {
+          state.settings.username = usernameInput.value;
+          state.settings.email = emailInput.value;
+          state.settings.private = privateToggle.checked;
+          state.settings.activity = activityToggle.checked;
+
+          AppState.save(state);
+          alert("Settings saved successfully!");
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Platform | Profile</title>
+    <link rel="stylesheet" href="index-common.css" />
+    <style>
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 30px 0;
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+      }
+      .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .profile-info h2 {
+        margin: 0 0 10px 0;
+        font-size: 1.8rem;
+      }
+      .stats {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+      }
+      .stats span b {
+        color: var(--text-main);
+      }
+      .stats span {
+        color: var(--text-dim);
+      }
+      .bio {
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+      .post-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-top: 20px;
+      }
+      .grid-item {
+        aspect-ratio: 1;
+        background-color: #222;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .grid-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.2s;
+      }
+      .grid-item:hover img {
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <a href="index.html" class="logo">SOCIAL</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index-explore.html">Explore</a>
+          <a href="index-profile.html" class="active">Profile</a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="max-width: 800px">
+      <header class="profile-header">
+        <img src="keyboard.jpg" alt="Profile" class="profile-avatar" />
+        <div class="profile-info">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 15px;
+              margin-bottom: 10px;
+            "
+          >
+            <h2>ali_dev</h2>
+            <a
+              href="index-settings.html"
+              class="btn btn-outline"
+              style="font-size: 0.8rem; padding: 4px 12px"
+              >Edit Profile</a
+            >
+          </div>
+          <div class="stats">
+            <span><b>12</b> posts</span>
+            <span><b>1.2k</b> followers</span>
+            <span><b>350</b> following</span>
+          </div>
+          <div class="bio">
+            <b>Ali</b><br />
+            Frontend Enthusiast | Keyboard Collector ⌨️<br />
+            Building cool things with HTML/CSS/JS.
+          </div>
+        </div>
+      </header>
+
+      <div class="post-grid">
+        <a href="index-post.html?id=post-1" class="grid-item"
+          ><img src="keyboard.jpg" alt="Post"
+        /></a>
+        <a href="index-post.html?id=post-2" class="grid-item"
+          ><img src="keyboard.jpg" alt="Post"
+        /></a>
+        <div class="grid-item"><img src="keyboard.jpg" alt="Post" /></div>
+        <div class="grid-item"><img src="keyboard.jpg" alt="Post" /></div>
+        <div class="grid-item"><img src="keyboard.jpg" alt="Post" /></div>
+        <div class="grid-item"><img src="keyboard.jpg" alt="Post" /></div>
+      </div>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>

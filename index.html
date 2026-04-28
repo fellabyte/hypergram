@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Platform | Home</title>
+    <link rel="stylesheet" href="index-common.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <a href="index.html" class="logo">SOCIAL</a>
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="index-explore.html">Explore</a>
+          <a href="index-profile.html">Profile</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="feed">
+      <!-- Post 1 -->
+      <article class="post" id="post-1">
+        <div class="post-header">
+          <div class="user-info">
+            <img src="keyboard.jpg" alt="ali" class="user-avatar" />
+            <span class="username">ali</span>
+          </div>
+          <button class="btn btn-outline follow-btn" data-user="ali">
+            Follow
+          </button>
+        </div>
+        <a href="index-post.html?id=post-1"
+          ><img src="keyboard.jpg" alt="Post Image" class="post-image"
+        /></a>
+        <div class="post-actions">
+          <div class="action-buttons">
+            <button class="action-btn like-btn">❤️</button>
+            <a
+              href="index-post.html?id=post-1"
+              class="action-btn"
+              style="text-decoration: none"
+              >💬</a
+            >
+            <button class="action-btn">✈️</button>
+          </div>
+          <div class="likes-count">25 likes</div>
+          <div class="caption">
+            <span>ali</span> This is my new mechanical keyboard! ⌨️
+          </div>
+          <div class="comments-list">
+            <!-- Dynamic comments will go here -->
+          </div>
+        </div>
+        <div class="comment-section">
+          <input
+            type="text"
+            placeholder="Add a comment..."
+            class="comment-input"
+          />
+          <button class="post-btn" disabled>Post</button>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post" id="post-2">
+        <div class="post-header">
+          <div class="user-info">
+            <img src="nerd.png" alt="nerd" class="user-avatar" />
+            <span class="username">nerd_coder</span>
+          </div>
+          <button class="btn btn-outline follow-btn" data-user="nerd_coder">
+            Follow
+          </button>
+        </div>
+        <a href="index-post.html?id=post-2"
+          ><img src="keyboard.jpg" alt="Post Image" class="post-image"
+        /></a>
+        <div class="post-actions">
+          <div class="action-buttons">
+            <button class="action-btn like-btn">🤍</button>
+            <a
+              href="index-post.html?id=post-2"
+              class="action-btn"
+              style="text-decoration: none"
+              >💬</a
+            >
+            <button class="action-btn">✈️</button>
+          </div>
+          <div class="likes-count">102 likes</div>
+          <div class="caption">
+            <span>nerd_coder</span> Coding all night! 🚀 #devlife
+          </div>
+        </div>
+        <div class="comment-section">
+          <input
+            type="text"
+            placeholder="Add a comment..."
+            class="comment-input"
+          />
+          <button class="post-btn" disabled>Post</button>
+        </div>
+      </article>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>

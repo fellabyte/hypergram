@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Platform | Post</title>
+    <link rel="stylesheet" href="index-common.css" />
+    <style>
+      .post-detail-container {
+        display: flex;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        max-width: 900px;
+        width: 100%;
+        height: 600px;
+      }
+      .post-detail-image {
+        flex: 1.2;
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .post-detail-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .post-detail-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--border);
+      }
+      .post-detail-header {
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .comments-scroll {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+      }
+      .post-detail-actions {
+        padding: 15px;
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <a href="index.html" class="logo">SOCIAL</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index-explore.html">Explore</a>
+          <a href="index-profile.html">Profile</a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="max-width: 1000px; align-items: center">
+      <div id="post-detail" class="post-detail-container">
+        <div class="post-detail-image">
+          <img id="detail-img" src="keyboard.jpg" alt="Post" />
+        </div>
+        <div class="post-detail-content">
+          <div class="post-detail-header">
+            <div class="user-info">
+              <img
+                id="detail-avatar"
+                src="keyboard.jpg"
+                alt="User"
+                class="user-avatar"
+              />
+              <span id="detail-username" class="username">ali</span>
+            </div>
+            <button class="btn btn-outline follow-btn" data-user="ali">
+              Follow
+            </button>
+          </div>
+
+          <div class="comments-scroll">
+            <div class="caption" style="margin-bottom: 20px">
+              <span id="caption-user" style="font-weight: 700">ali</span>
+              <span id="caption-text"
+                >This is my new mechanical keyboard! ⌨️</span
+              >
+            </div>
+            <div id="detail-comments" class="comments-list">
+              <!-- Comments will load here -->
+            </div>
+          </div>
+
+          <div class="post-detail-actions post-actions">
+            <div class="action-buttons">
+              <button class="action-btn like-btn">🤍</button>
+              <button class="action-btn">💬</button>
+              <button class="action-btn">✈️</button>
+            </div>
+            <div class="likes-count">25 likes</div>
+            <div
+              class="comment-section"
+              style="border: none; padding: 10px 0 0 0"
+            >
+              <input
+                type="text"
+                placeholder="Add a comment..."
+                class="comment-input"
+              />
+              <button class="post-btn" disabled>Post</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="index.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const postId = urlParams.get("id") || "post-1";
+
+        // In a real app, we'd fetch post data based on ID
+        // For this demo, we'll just set the ID on the container so index.js can handle it
+        const postContainer = document.getElementById("post-detail");
+        postContainer.id = postId;
+
+        // Simple mock data for different posts
+        if (postId === "post-2") {
+          document.getElementById("detail-img").src = "keyboard.jpg";
+          document.getElementById("detail-avatar").src = "nerd.png";
+          document.getElementById("detail-username").innerText = "nerd_coder";
+          document.getElementById("caption-user").innerText = "nerd_coder";
+          document.getElementById("caption-text").innerText =
+            "Coding all night! 🚀 #devlife";
+          document.querySelector(".likes-count").innerText = "102 likes";
+        }
+      });
+    </script>
+  </body>
+</html>

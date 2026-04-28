@@ -1,0 +1,209 @@
+:root {
+  --primary: #ff3b3b;
+  --bg-dark: #0a0a0a;
+  --card-bg: #161616;
+  --nav-bg: #121212;
+  --text-main: #ffffff;
+  --text-dim: #a0a0a0;
+  --border: #262626;
+  --hover: #2a2a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Navbar */
+nav {
+  width: 100%;
+  height: 60px;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-content {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logo {
+  font-weight: 900;
+  color: var(--primary);
+  font-size: 1.5rem;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-main);
+}
+
+/* Layout */
+main {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Post Cards */
+.post {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.post-header {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #333;
+  object-fit: cover;
+}
+
+.username {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.post-image {
+  width: 100%;
+  display: block;
+}
+
+.post-actions {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  font-size: 1.4rem;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  padding: 0;
+  cursor: pointer;
+}
+
+.likes-count {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.caption {
+  font-size: 0.9rem;
+}
+
+.caption span {
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+/* Inputs */
+.comment-section {
+  border-top: 1px solid var(--border);
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.comment-input {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  flex-grow: 1;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.post-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.post-btn:not(:disabled) {
+  opacity: 1;
+}
+
+/* Utility */
+.btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}

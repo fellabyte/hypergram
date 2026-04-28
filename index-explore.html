@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Platform | Explore</title>
+    <link rel="stylesheet" href="index-common.css" />
+    <style>
+      .search-container {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .search-bar {
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background-color: var(--card-bg);
+        color: var(--text-main);
+        font-size: 1rem;
+        outline: none;
+      }
+      .search-bar:focus {
+        border-color: var(--primary);
+      }
+      .explore-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .explore-item {
+        position: relative;
+        aspect-ratio: 1;
+        background-color: #222;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .explore-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .explore-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.2s;
+        color: white;
+        font-weight: bold;
+        gap: 10px;
+      }
+      .explore-item:hover .explore-overlay {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <a href="index.html" class="logo">SOCIAL</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index-explore.html" class="active">Explore</a>
+          <a href="index-profile.html">Profile</a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="max-width: 900px">
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-bar"
+          placeholder="Search for people, posts, or tags..."
+        />
+      </div>
+
+      <div class="explore-grid">
+        <a href="index-post.html?id=post-1" class="explore-item">
+          <img src="keyboard.jpg" alt="Explore" />
+          <div class="explore-overlay">❤️ 2.4k 💬 150</div>
+        </a>
+        <a href="index-post.html?id=post-2" class="explore-item">
+          <img src="keyboard.jpg" alt="Explore" />
+          <div class="explore-overlay">❤️ 1.1k 💬 42</div>
+        </a>
+        <div class="explore-item">
+          <img src="keyboard.jpg" alt="Explore" />
+          <div class="explore-overlay">❤️ 890 💬 12</div>
+        </div>
+        <div class="explore-item">
+          <img src="keyboard.jpg" alt="Explore" />
+          <div class="explore-overlay">❤️ 3.5k 💬 320</div>
+        </div>
+        <div class="explore-item">
+          <img src="keyboard.jpg" alt="Explore" />
+          <div class="explore-overlay">❤️ 500 💬 5</div>
+        </div>
+        <div class="explore-item">
+          <img src="keyboard.jpg" alt="Explore" />
+          <div class="explore-overlay">❤️ 1.2k 💬 88</div>
+        </div>
+      </div>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>
